@@ -9,6 +9,8 @@ import (
 	. "modernc.org/tk9.0"
 )
 
+const Version = "0.1.0"
+
 func parseText(text string) []string {
 	sentences := strings.SplitAfter(text, "\n")
 	splits := []string{".", "?", "!"}
