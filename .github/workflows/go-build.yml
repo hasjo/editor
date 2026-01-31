@@ -21,4 +21,8 @@ jobs:
           go mod tidy
       - name: Build
         run: go build -o editor-linux-amd64 *.go
-
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+            name: editor-linux-amd64
+            path: editor-linux-amd64
