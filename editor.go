@@ -9,11 +9,11 @@ import (
 	. "modernc.org/tk9.0"
 )
 
-const Version = "0.1.0"
+const Version = "0.1.1"
 
 func parseText(text string) []string {
 	sentences := strings.SplitAfter(text, "\n")
-	splits := []string{".", "?", "!"}
+	splits := []string{". ", "? ", "! ", "\" "}
 	for _, split := range splits {
 		var workslice []string
 		for _, item := range sentences {
@@ -41,6 +41,8 @@ func writeOutput(sentences []string, path string) {
 		if sentence == "" {
 			stringdata += "\n"
 		} else if ind == len(sentences) {
+			stringdata += sentence
+		} else if strings.HasSuffix(sentence, "\n"){
 			stringdata += sentence
 		} else {
 			stringdata += sentence + " "
@@ -72,8 +74,9 @@ func main() {
 				openfile = GetOpenFile()[0]
 				sentences = readFile(openfile)
 				currIndex = 0
+				putSentence := strings.ReplaceAll(sentences[currIndex], "\n", "<br>")
 				t.Clear()
-				t.InsertML(sentences[currIndex])
+				t.InsertML(putSentence)
 			},
 		),
 	)
@@ -129,10 +132,12 @@ func main() {
 			Command(
 				func() {
 					if currIndex > 0 {
-						sentences[currIndex] = t.Text()
+						saveSentence := strings.ReplaceAll(t.Text(), "<br>", "\n")
+						sentences[currIndex] = saveSentence
 						t.Clear()
 						currIndex = currIndex - 1
-						t.InsertML(sentences[currIndex])
+						putSentence := strings.ReplaceAll(sentences[currIndex], "\n", "<br>")
+						t.InsertML(putSentence)
 					}
 				},
 			),
@@ -150,10 +155,12 @@ func main() {
 			Command(
 				func() {
 					if currIndex < len(sentences)-1 {
-						sentences[currIndex] = t.Text()
+						saveSentence := strings.ReplaceAll(t.Text(), "<br>", "\n")
+						sentences[currIndex] = saveSentence
 						t.Clear()
 						currIndex = currIndex + 1
-						t.InsertML(sentences[currIndex])
+						putSentence := strings.ReplaceAll(sentences[currIndex], "\n", "<br>")
+						t.InsertML(putSentence)
 					}
 				},
 			),
